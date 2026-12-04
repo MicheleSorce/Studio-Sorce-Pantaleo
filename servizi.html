@@ -106,27 +106,33 @@
 
       /* ── Servizi carousel ────────────────────────── */
       #servizi [style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr!important;}
-      /* Nascondi freccette nav in servizi su mobile */
-      #servizi [style*="align-items:center;justify-content:center;gap:16px;margin-top:24px"]{display:none!important;}
       #servizi [style*="min-height:340px"]{min-height:220px!important;}
       #servizi [style*="display:flex;justify-content:center"]{flex-direction:column!important;}
       #servizi [style*="display:flex;justify-content:center"] > div{width:100%!important;}
 
-      /* Strip odontoiatria: come su PC (card attiva grande, le altre sbirciano) ma scalata per telefono */
+      /* Strip odontoiatria mobile: card attiva grande e centrata, piccole ai lati */
       #servizi [style*="margin-bottom:48px"]{margin-bottom:28px!important;}
-      #servizi > div{padding:0 14px!important;}
+      #servizi > div{padding:0 12px!important;}
       #__csl_servizi_strip{height:auto!important;align-items:center!important;gap:8px!important;padding-bottom:4px!important;}
-      /* Card inattive: strette, sbirciano */
-      #__csl_servizi_strip .__csl_servizi_card{width:96px!important;height:168px!important;}
-      #__csl_servizi_strip .__csl_servizi_card .__csl_servizi_inactive p{font-size:12px!important;}
-      /* Card attiva: grande, foto + pannello compatto */
-      #__csl_servizi_strip .__csl_servizi_card[data-active]{width:300px!important;height:230px!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child{width:138px!important;padding:16px 13px!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child p{font-size:13px!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child p + p,
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="font-weight:300"]{font-size:11px!important;line-height:1.55!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"]{bottom:14px!important;left:14px!important;right:12px!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:14px"] p{font-size:18px!important;}
+      /* Card laterali: piccole, sbirciano simmetriche */
+      #__csl_servizi_strip .__csl_servizi_card{width:72px!important;height:150px!important;transition:border-color 0.3s,box-shadow 0.3s!important;}
+      #__csl_servizi_strip .__csl_servizi_card .__csl_servizi_inactive p{font-size:11px!important;}
+      /* Card attiva: immagine sopra, testo sotto */
+      #__csl_servizi_strip .__csl_servizi_card[data-active]{width:252px!important;height:260px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active{flex-direction:column!important;}
+      /* Area immagine in alto (altezza fissa) + titolo serif in basso sull'immagine */
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:first-child{flex:none!important;height:162px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"]{bottom:12px!important;left:16px!important;right:14px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"] p{font-size:19px!important;}
+      /* Pannello testo sotto, a tutta larghezza */
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child{width:100%!important;flex:1!important;border-left:none!important;border-top:1px solid rgba(255,255,255,0.12)!important;padding:12px 16px!important;justify-content:center!important;}
+      /* Nel pannello mostro solo la descrizione (nascondo titolo+freccia duplicati) */
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child > div:first-child{display:none!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="font-weight:300"]{font-size:12px!important;line-height:1.55!important;}
+
+      /* Frecce + conteggio: visibili su mobile, più compatte */
+      #servizi [style*="align-items:center;justify-content:center;gap:16px;margin-top:24px"]{margin-top:18px!important;gap:14px!important;}
+      #servizi [style*="align-items:center;justify-content:center;gap:16px;margin-top:24px"] button{width:38px!important;height:38px!important;}
 
       /* ── Medicina estetica ───────────────────────── */
       #medicina-estetica [style*="grid-template-columns"]{

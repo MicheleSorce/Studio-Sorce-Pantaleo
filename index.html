@@ -38,7 +38,8 @@
       /* Sezioni: padding ridotto */
       section{padding-left:16px!important;padding-right:16px!important;}
       section:not(#hero){padding-top:46px!important;padding-bottom:46px!important;}
-      #recensioni{padding-top:34px!important;padding-bottom:18px!important;}
+      #recensioni{padding-top:26px!important;padding-bottom:8px!important;}
+      #recensioni [style*="margin-bottom:46px"]{margin-bottom:14px!important;}
       h2,.t-h2{font-size:clamp(24px,6.4vw,30px)!important;line-height:1.12!important;}
       .t-eyebrow{font-size:10px!important;letter-spacing:3px!important;margin-bottom:8px!important;}
       .t-lead{font-size:14px!important;line-height:1.7!important;}
@@ -451,6 +452,20 @@
       <div id="featurable-8db191c7-d4ac-4cec-ab4a-35c763edf10b" data-featurable-async data-location-code="it"></div>
     </div>
     <script src="https://cdn.featurable.com/widget/v2/embed.js" defer charset="UTF-8"></script>
+    <script>
+    (function(){
+      var ID='featurable-8db191c7-d4ac-4cec-ab4a-35c763edf10b';
+      function inject(){
+        var f=document.getElementById(ID); if(!f) return false;
+        var h=f.firstElementChild; if(!h||!h.shadowRoot) return false;
+        var sr=h.shadowRoot; if(sr.getElementById('das-feat-css')) return true;
+        var st=document.createElement('style'); st.id='das-feat-css';
+        st.textContent='.py-16{padding-top:10px!important;padding-bottom:10px!important;}';
+        sr.appendChild(st); return true;
+      }
+      var n=0, iv=setInterval(function(){ if(inject()||++n>50) clearInterval(iv); },300);
+    })();
+    </script>
   </div>
   <style>@media(max-width:900px){.rv-grid{grid-template-columns:1fr!important;max-width:600px;margin:0 auto;}}</style>
 </section>

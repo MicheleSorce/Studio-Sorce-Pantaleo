@@ -30,7 +30,10 @@
     /* ── Mobile ─────────────────────────────────────── */
     @media(max-width:768px){
       /* Nav */
-      nav div:last-child{display:none;}
+      nav > div{height:auto!important;flex-direction:column!important;gap:6px!important;padding:8px 0!important;}
+      nav > div > div:last-child{gap:16px!important;row-gap:4px!important;justify-content:center!important;flex-wrap:wrap!important;}
+      nav .__nav-link{font-size:12.5px!important;}
+      nav img{height:38px!important;}
 
       /* Sezioni: padding ridotto */
       section{padding-left:16px!important;padding-right:16px!important;}
@@ -136,11 +139,8 @@
       #recensioni [style*="grid-template-columns"]{grid-template-columns:1fr!important;}
 
       /* ── How it works ────────────────────────────── */
-      #come-funziona [style*="display:flex;gap"]{
-        flex-direction:column!important;
-        align-items:center!important;
-      }
-      #come-funziona [data-draw-line]{display:none!important;}
+      div[style*="display:flex;align-items:flex-start;gap:0"]{flex-direction:column!important;gap:34px!important;}
+      [data-draw-line]{display:none!important;}
 
       /* ── Booking barber ──────────────────────────── */
       #prenota [style*="grid-template-columns:repeat(auto-fit"]{grid-template-columns:1fr!important;}

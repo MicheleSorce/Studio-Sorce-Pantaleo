@@ -31,7 +31,10 @@
     /* ── Mobile ─────────────────────────────────────── */
     @media(max-width:768px){
       /* Nav */
-      nav div:last-child{display:none;}
+      nav > div{height:auto!important;flex-direction:column!important;gap:6px!important;padding:8px 0!important;}
+      nav > div > div:last-child{gap:16px!important;row-gap:4px!important;justify-content:center!important;flex-wrap:wrap!important;}
+      nav .__nav-link{font-size:12.5px!important;}
+      nav img{height:38px!important;}
 
       /* Sezioni: padding ridotto */
       section{padding-left:16px!important;padding-right:16px!important;}

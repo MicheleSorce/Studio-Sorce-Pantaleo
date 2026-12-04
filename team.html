@@ -304,7 +304,7 @@
     @media(max-width:820px){
       .tm-row{flex-direction:column;} .tm-item,.tm-item:hover,.tm-row:hover .tm-item:not(:hover){flex:none;}
       .tm-card{height:auto;flex-direction:column;}
-      .tm-media{aspect-ratio:3/4;order:0;cursor:pointer;}
+      .tm-media{aspect-ratio:1/1;order:0;cursor:pointer;}
       .tm-media::before{display:none;}
       /* Solo foto a riposo: nome in sovrimpressione + indicatore "tocca" */
       .tm-nb{display:block !important;opacity:1;}
@@ -839,6 +839,12 @@
         var wasOpen = it.classList.contains('open');
         document.querySelectorAll('.tm-item.open').forEach(function(o){ if(o!==it) o.classList.remove('open'); });
         it.classList.toggle('open', !wasOpen);
+        if(!wasOpen){
+          setTimeout(function(){
+            var y = it.getBoundingClientRect().top + window.scrollY - 66;
+            window.scrollTo({ top:y, behavior:'smooth' });
+          }, 70);
+        }
       });
     });
   })();

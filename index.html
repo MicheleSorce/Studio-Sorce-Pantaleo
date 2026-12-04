@@ -55,36 +55,34 @@
       #hero h1{font-size:clamp(30px,8.5vw,42px)!important;line-height:1.05!important;}
       /* Tagline più piccola */
       #hero p{font-size:14px!important;margin-bottom:32px!important;}
-      /* Bottoni hero: colonna singola, full width */
-      #hero div[style*="display:flex;flex-wrap:wrap"]{
-        flex-direction:column!important;
-        align-items:stretch!important;
-        gap:10px!important;
-        width:100%!important;
-      }
-      #hero div[style*="display:flex;flex-wrap:wrap"] a{
-        text-align:center!important;
-        justify-content:center!important;
-        padding:16px 24px!important;
-      }
       /* Stats bar: posizionata sotto i bottoni su mobile */
       #__hero_stats{
         position:static!important;
-        display:grid!important;
-        grid-template-columns:1fr 1fr!important;
-        margin-top:20px!important;
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        margin-top:18px!important;
         border-radius:12px!important;
         overflow:hidden!important;
+        background:rgba(0,0,0,0.42)!important;
+        border-top:none!important;
       }
       #__hero_stats > div{
-        border-right:none!important;
-        border-bottom:1px solid rgba(255,255,255,0.07)!important;
-        padding:13px 16px!important;
+        flex:1!important;
+        border-right:1px solid rgba(255,255,255,0.08)!important;
+        border-bottom:none!important;
+        padding:11px 3px!important;
         min-width:0!important;
+        text-align:center!important;
       }
-      #__hero_stats > div p:first-child{
-        font-size:22px!important;
-      }
+      #__hero_stats > div:last-child{border-right:none!important;}
+      #__hero_stats > div p:first-child{font-size:19px!important;}
+      #__hero_stats > div p:last-child{font-size:0!important;line-height:0!important;margin:0!important;}
+      #__hero_stats > div p:last-child::after{display:block;margin-top:5px;font-size:8.5px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:500;}
+      #__hero_stats > div:nth-child(1) p:last-child::after{content:"Anni";}
+      #__hero_stats > div:nth-child(2) p:last-child::after{content:"Soddisfatti";}
+      #__hero_stats > div:nth-child(3) p:last-child::after{content:"Sorrisi";}
+      #__hero_stats > div:nth-child(4) p:last-child::after{content:"Professionisti";}
       /* Hero: flex column per far scorrere stats sotto i bottoni */
       #hero{
         flex-direction:column!important;

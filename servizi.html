@@ -117,21 +117,22 @@
       /* Card laterali: piccole, sbirciano simmetriche */
       #__csl_servizi_strip .__csl_servizi_card{width:72px!important;height:150px!important;transition:border-color 0.3s,box-shadow 0.3s!important;}
       #__csl_servizi_strip .__csl_servizi_card .__csl_servizi_inactive p{font-size:11px!important;}
-      /* Card attiva: immagine sopra, testo sotto */
-      #__csl_servizi_strip .__csl_servizi_card[data-active]{width:252px!important;height:260px!important;}
+      /* Card attiva: immagine pulita sopra, titolo + descrizione sotto */
+      #__csl_servizi_strip .__csl_servizi_card[data-active]{width:252px!important;height:274px!important;}
       #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active{flex-direction:column!important;}
-      /* Area immagine in alto (altezza fissa) + titolo serif in basso sull'immagine */
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:first-child{flex:none!important;height:162px!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"]{bottom:12px!important;left:16px!important;right:14px!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"] p{font-size:19px!important;}
-      /* Pannello testo sotto, a tutta larghezza */
+      /* Area immagine in alto, pulita (titolo rimosso, gradiente leggero) */
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:first-child{flex:none!important;height:150px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"]{display:none!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:first-child > div:first-child{background:linear-gradient(to top,rgba(4,10,40,0.25),transparent 60%)!important;}
+      /* Pannello sotto, a tutta larghezza: titolo + descrizione */
       #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child{width:100%!important;flex:1!important;border-left:none!important;border-top:1px solid rgba(255,255,255,0.12)!important;padding:12px 16px!important;justify-content:center!important;}
-      /* Nel pannello mostro solo la descrizione (nascondo titolo+freccia duplicati) */
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child > div:first-child{display:none!important;}
-      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="font-weight:300"]{font-size:12px!important;line-height:1.55!important;}
-      /* Igiene e Sbiancamento: immagine spostata leggermente più in alto */
-      #__csl_servizi_strip img[alt="Igiene orale professionale"]{top:-7%!important;bottom:auto!important;height:114%!important;}
-      #__csl_servizi_strip img[alt="Sbiancamento dentale"]{top:-13%!important;bottom:auto!important;height:126%!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child > div:first-child{display:flex!important;margin-bottom:6px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child > div:first-child p{font-size:18px!important;font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic!important;line-height:1.1!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child > div:first-child > div:last-child{display:none!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="font-weight:300"]{font-size:12px!important;line-height:1.5!important;}
+      /* Igiene e Sbiancamento: immagine alzata leggermente nell'area foto */
+      #__csl_servizi_strip img[alt="Igiene orale professionale"]{top:-5%!important;bottom:auto!important;height:110%!important;}
+      #__csl_servizi_strip img[alt="Sbiancamento dentale"]{top:-6%!important;bottom:auto!important;height:112%!important;}
 
       /* Frecce + conteggio: visibili su mobile, più compatte */
       #servizi [style*="align-items:center;justify-content:center;gap:16px;margin-top:24px"]{margin-top:18px!important;gap:14px!important;}

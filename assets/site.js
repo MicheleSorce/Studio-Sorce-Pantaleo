@@ -7,22 +7,38 @@
     animated.forEach(function (e) { e.classList.add('in'); });
   } else {
     // Rivela gli elementi quando entrano nel viewport (calcolo diretto, affidabile ovunque)
+    // instant = true al primo caricamento: ciò che è già (o quasi) a schermo compare SUBITO,
+    // senza dissolvenza, così non si vede il "vuoto" sotto l'hero al reload.
+    var instant = true;
     var reveal = function () {
       var vh = window.innerHeight || document.documentElement.clientHeight;
+      var margin = instant ? vh * 1.2 : vh * 0.9;
       for (var i = animated.length - 1; i >= 0; i--) {
-        var r = animated[i].getBoundingClientRect();
-        if (r.top < vh * 0.9 && r.bottom > 0) {
-          animated[i].classList.add('in');
+        var el = animated[i];
+        var r = el.getBoundingClientRect();
+        if (r.top < margin && r.bottom > 0) {
+          if (instant) {
+            // niente transizione: comparsa immediata
+            var t = el.style.transition;
+            el.style.transition = 'none';
+            el.classList.add('in');
+            void el.offsetWidth;        // forza il reflow
+            el.style.transition = t;
+          } else {
+            el.classList.add('in');
+          }
           animated.splice(i, 1);
         }
       }
     };
-    reveal();
+    reveal();                               // 1ª passata immediata (sincrona)
+    requestAnimationFrame(reveal);          // 2ª passata dopo il primo layout
+    // Dopo il caricamento completo, le rivelazioni successive (scroll) tornano animate
+    window.addEventListener('load', function () { reveal(); instant = false; setTimeout(reveal, 150); });
     window.addEventListener('scroll', reveal, { passive: true });
     window.addEventListener('resize', reveal, { passive: true });
-    window.addEventListener('load', function () { reveal(); setTimeout(reveal, 200); });
-    // Failsafe assoluto: dopo 4s mostra comunque tutto cio che resta (mai contenuti nascosti)
-    setTimeout(function () { animated.slice().forEach(function (e) { e.classList.add('in'); }); }, 4000);
+    // Failsafe assoluto: dopo 3s mostra comunque tutto cio che resta (mai contenuti nascosti)
+    setTimeout(function () { animated.slice().forEach(function (e) { e.classList.add('in'); }); }, 3000);
   }
 
   // Parallax leggero: elementi con [data-parallax="0.12"]

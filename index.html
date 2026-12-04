@@ -146,7 +146,7 @@
       #recensioni [style*="grid-template-columns"]{grid-template-columns:1fr!important;}
 
       /* ── How it works ────────────────────────────── */
-      div[style*="display:flex;align-items:flex-start;gap:0"]{flex-direction:column!important;gap:34px!important;}
+      div[style*="display:flex;align-items:flex-start;gap:0"]{flex-direction:column!important;gap:20px!important;}
       [data-draw-line]{display:none!important;}
 
       /* ── Booking barber ──────────────────────────── */
@@ -276,19 +276,24 @@
 </style><section id="hero" style="background:linear-gradient(150deg, #0A0F1E 0%, #0F1D3D 50%, #1A3580 100%);color:#fff;padding:160px 24px 160px;text-align:center;position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;">
   <!-- Video di sfondo hero -->
   <!-- Hero: due layer video con crossfade intro->loop (sembrano un unico video) -->
-  <video id="hero-loop" class="__hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"><source src="hero.mp4" type="video/mp4"></video>
-  <video id="hero-intro" class="__hero-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease;"></video>
+  <video id="hero-loop" class="__hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"><source src="hero.mp4" type="video/mp4"></video>
+  <video id="hero-intro" class="__hero-video" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease;"></video>
   <script>
   (function(){
     var loop=document.getElementById('hero-loop'), intro=document.getElementById('hero-intro');
-    if(loop){ var lp=loop.play(); if(lp&&lp.catch)lp.catch(function(){}); }
+    function prep(v){ if(!v)return; try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');}catch(e){} }
+    function tryplay(v){ if(!v)return; try{var p=v.play(); if(p&&p.catch)p.catch(function(){});}catch(e){} }
+    prep(loop); prep(intro);
+    if(loop){ tryplay(loop); loop.addEventListener('loadeddata',function(){tryplay(loop);}); loop.addEventListener('canplay',function(){tryplay(loop);}); }
+    document.addEventListener('touchstart', function _f(){ tryplay(loop); tryplay(intro); document.removeEventListener('touchstart', _f); }, {passive:true});
     var seen=false; try{seen=!!sessionStorage.getItem('das_intro_seen');}catch(e){}
     if(seen || !intro){ if(intro){intro.style.display='none';} return; }
     try{sessionStorage.setItem('das_intro_seen','1');}catch(e){}
     intro.setAttribute('src','intro.mp4'); intro.load(); intro.style.opacity='1';
     var done=false;
     function toLoop(){ if(done) return; done=true; intro.style.opacity='0'; setTimeout(function(){ intro.style.display='none'; try{intro.pause();}catch(e){} }, 800); }
-    var p=intro.play(); if(p&&p.catch)p.catch(function(){ toLoop(); });
+    intro.addEventListener('loadeddata',function(){tryplay(intro);});
+    tryplay(intro);
     intro.addEventListener('timeupdate', function(){ if(intro.duration && intro.currentTime >= intro.duration - 0.6){ toLoop(); } });
     intro.addEventListener('ended', toLoop);
   })();

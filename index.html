@@ -45,57 +45,27 @@
       .card[style*="aspect-ratio:1/1"]{aspect-ratio:16/10!important;}
       .tav img{width:88px!important;height:88px!important;margin:0 -6px!important;}
 
-      /* ── Hero ─────────────────────────────────────── */
-      #hero{
-        min-height:auto!important;
-        padding:88px 20px 0!important;
-        align-items:flex-start!important;
-      }
-      #hero > div{padding-bottom:40px!important;}
-      #hero h1{font-size:clamp(30px,8.5vw,42px)!important;line-height:1.05!important;}
-      /* Tagline più piccola */
-      #hero p{font-size:14px!important;margin-bottom:32px!important;}
-      /* Stats bar: posizionata sotto i bottoni su mobile */
-      #__hero_stats{
-        position:static!important;
+      /* ── Hero mobile: titolo in alto, video visibile, KPI striscia sotto ── */
+      html #hero{
+        min-height:74vh!important;
+        padding:84px 0 0!important;
         display:flex!important;
-        flex-direction:row!important;
-        flex-wrap:nowrap!important;
-        width:100%!important;
-        align-self:stretch!important;
-        margin-top:18px!important;
-        border-radius:12px!important;
-        overflow:hidden!important;
-        background:rgba(0,0,0,0.42)!important;
-        border-top:none!important;
-      }
-      #__hero_stats > div{
-        flex:1!important;
-        border-right:1px solid rgba(255,255,255,0.08)!important;
-        border-bottom:none!important;
-        padding:11px 3px!important;
-        min-width:0!important;
-        text-align:center!important;
-      }
-      #__hero_stats > div:last-child{border-right:none!important;}
-      #__hero_stats > div p:first-child{font-size:19px!important;}
-      #__hero_stats > div p:last-child{font-size:0!important;line-height:0!important;margin:0!important;}
-      #__hero_stats > div p:last-child::after{display:block;margin-top:5px;font-size:8.5px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:500;}
-      #__hero_stats > div:nth-child(1) p:last-child::after{content:"Anni";}
-      #__hero_stats > div:nth-child(2) p:last-child::after{content:"Soddisfatti";}
-      #__hero_stats > div:nth-child(3) p:last-child::after{content:"Sorrisi";}
-      #__hero_stats > div:nth-child(4) p:last-child::after{content:"Professionisti";}
-      /* Hero: flex column per far scorrere stats sotto i bottoni */
-      #hero{
         flex-direction:column!important;
+        justify-content:space-between!important;
         align-items:stretch!important;
-        padding-bottom:32px!important;
       }
-      #hero > div:first-of-type{
-        display:flex!important;
-        flex-direction:column!important;
-        align-items:center!important;
+      #hero > div[data-anim="rise"]{padding:0 20px!important;width:100%!important;margin:0!important;}
+      #hero h1{font-size:clamp(30px,8.5vw,42px)!important;line-height:1.05!important;}
+      #hero p{font-size:14px!important;margin-bottom:0!important;}
+      #hero #__hero_stats{
+        position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+        width:100%!important;align-self:stretch!important;margin:0!important;padding:0!important;
+        border-radius:0!important;overflow:hidden!important;background:#0B1324!important;border-top:none!important;backdrop-filter:none!important;
       }
+      #hero #__hero_stats > div{flex:1!important;border-right:1px solid rgba(255,255,255,0.08)!important;border-bottom:none!important;padding:12px 4px!important;min-width:0!important;text-align:center!important;}
+      #hero #__hero_stats > div:last-child{border-right:none!important;}
+      #hero #__hero_stats > div p:first-child{font-size:20px!important;}
+      #hero #__hero_stats > div p:last-child{font-size:8.5px!important;line-height:1.2!important;margin:5px 0 0!important;color:rgba(255,255,255,0.5)!important;letter-spacing:.04em!important;}
 
       /* ── Griglie generiche → 1 colonna ──────────── */
       [data-gallery]{grid-template-columns:repeat(2,1fr)!important;}
@@ -337,9 +307,6 @@
         <div style="flex:1;min-width:120px;padding:24px 32px;border-right:1px solid rgba(255,255,255,0.07);">
             <p data-count-target="37" data-count-suffix="" style="font-size:34px;font-weight:700;color:#fff;margin:0;line-height:1;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;letter-spacing:-0.5px;">37</p>
             <p style="font-size:10px;color:rgba(255,255,255,0.4);margin:7px 0 0;letter-spacing:0.1em;text-transform:uppercase;font-family:'DM Sans', system-ui, sans-serif;">Anni di esperienza</p>
-          </div><div style="flex:1;min-width:120px;padding:24px 32px;border-right:1px solid rgba(255,255,255,0.07);">
-            <p data-count-target="98" data-count-suffix="%" style="font-size:34px;font-weight:700;color:#fff;margin:0;line-height:1;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;letter-spacing:-0.5px;">98%</p>
-            <p style="font-size:10px;color:rgba(255,255,255,0.4);margin:7px 0 0;letter-spacing:0.1em;text-transform:uppercase;font-family:'DM Sans', system-ui, sans-serif;">Pazienti soddisfatti</p>
           </div><div style="flex:1;min-width:120px;padding:24px 32px;border-right:1px solid rgba(255,255,255,0.07);">
             <p data-count-target="5000" data-count-suffix="+" style="font-size:34px;font-weight:700;color:#fff;margin:0;line-height:1;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;letter-spacing:-0.5px;">5000+</p>
             <p style="font-size:10px;color:rgba(255,255,255,0.4);margin:7px 0 0;letter-spacing:0.1em;text-transform:uppercase;font-family:'DM Sans', system-ui, sans-serif;">Sorrisi curati</p>

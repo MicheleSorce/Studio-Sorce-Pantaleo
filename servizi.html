@@ -112,13 +112,21 @@
       #servizi [style*="display:flex;justify-content:center"]{flex-direction:column!important;}
       #servizi [style*="display:flex;justify-content:center"] > div{width:100%!important;}
 
-      /* Strip odontoiatria: card impilate a tutta larghezza su mobile */
+      /* Strip odontoiatria: come su PC (card attiva grande, le altre sbirciano) ma scalata per telefono */
       #servizi [style*="margin-bottom:48px"]{margin-bottom:28px!important;}
-      #__csl_servizi_strip{flex-direction:column!important;height:auto!important;align-items:stretch!important;overflow:visible!important;gap:10px!important;}
-      #__csl_servizi_strip .__csl_servizi_card{width:100%!important;height:150px!important;flex-shrink:1!important;}
-      #__csl_servizi_strip .__csl_servizi_active{display:none!important;}
-      #__csl_servizi_strip .__csl_servizi_inactive{display:flex!important;}
-      #__csl_servizi_strip .__csl_servizi_inactive p{font-size:15px!important;}
+      #servizi > div{padding:0 14px!important;}
+      #__csl_servizi_strip{height:auto!important;align-items:center!important;gap:8px!important;padding-bottom:4px!important;}
+      /* Card inattive: strette, sbirciano */
+      #__csl_servizi_strip .__csl_servizi_card{width:96px!important;height:168px!important;}
+      #__csl_servizi_strip .__csl_servizi_card .__csl_servizi_inactive p{font-size:12px!important;}
+      /* Card attiva: grande, foto + pannello compatto */
+      #__csl_servizi_strip .__csl_servizi_card[data-active]{width:300px!important;height:230px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child{width:138px!important;padding:16px 13px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child p{font-size:13px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active > div:last-child p + p,
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="font-weight:300"]{font-size:11px!important;line-height:1.55!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:20px"]{bottom:14px!important;left:14px!important;right:12px!important;}
+      #__csl_servizi_strip .__csl_servizi_card[data-active] .__csl_servizi_active [style*="bottom:14px"] p{font-size:18px!important;}
 
       /* ── Medicina estetica ───────────────────────── */
       #medicina-estetica [style*="grid-template-columns"]{
@@ -694,7 +702,7 @@
   #__me_medicina_estetica_tabbar::-webkit-scrollbar { display:none; }
   #__me_medicina_estetica_nav_mobile { display:none; }
   @media(max-width:768px){
-    #__me_medicina_estetica_nav_mobile { display:flex; }
+    #__me_medicina_estetica_nav_mobile { display:none !important; }
     #__me_medicina_estetica_nav_desktop { display:none !important; }
     #__me_medicina_estetica_panels > div { grid-template-columns:1fr !important; gap:20px !important; }
     /* Header più compatto */
@@ -1428,6 +1436,14 @@
     if(curEl) curEl.textContent = String(cur + 1).padStart(2, '0');
     var mobCurEl = document.getElementById(uid + '_mob_cur');
     if(mobCurEl) mobCurEl.textContent = String(cur + 1).padStart(2, '0');
+
+    // Su mobile, dopo la scelta dal menu, porta in vista il contenuto del trattamento
+    if(prev !== cur && window.innerWidth <= 768 && curPanel){
+      setTimeout(function(){
+        var y = curPanel.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top:y, behavior:'smooth' });
+      }, 60);
+    }
   };
 
   // ── Before/After sliders ──────────────────────────

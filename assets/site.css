@@ -117,3 +117,20 @@ nav{transition:box-shadow .3s ease,background .3s ease;}
 
 /* Hero: scrim scuro in basso per staccare la stats-bar dal video */
 #__hero_stats{ background:rgba(6,10,22,.72) !important; box-shadow:0 -48px 80px 6px rgba(6,10,22,.6); }
+
+/* ===== Navbar adattiva (vetro trasparente sull'hero, bianca allo scroll) ===== */
+nav{background:linear-gradient(to bottom,rgba(6,10,20,0.5),rgba(6,10,20,0)) !important;border-bottom:1px solid transparent !important;
+    transition:background .35s ease, border-color .35s ease, backdrop-filter .35s ease !important;}
+nav.scrolled{background:rgba(255,255,255,0.9) !important;border-bottom:1px solid rgba(0,0,0,0.06) !important;
+    -webkit-backdrop-filter:blur(18px) !important;backdrop-filter:blur(18px) !important;}
+/* Link bianchi sopra l'hero scuro; voce attiva piena */
+nav:not(.scrolled) .__nav-link{color:#fff !important;opacity:.82;}
+nav:not(.scrolled) .__nav-link[style*="2563EB"]{opacity:1;}
+/* Allo scroll tornano scuri (colore inline), attivo in blu */
+nav.scrolled .__nav-link{opacity:.6;}
+nav.scrolled .__nav-link[style*="2563EB"]{opacity:1;}
+/* Pagine con hero chiaro (Contatti): testo scuro anche in cima + leggero vetro chiaro */
+nav.nav-light:not(.scrolled){background:rgba(255,255,255,0.45) !important;
+    -webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important;}
+nav.nav-light:not(.scrolled) .__nav-link{color:#1A1814 !important;opacity:.6;}
+nav.nav-light:not(.scrolled) .__nav-link[style*="2563EB"]{color:#2563EB !important;opacity:1;}

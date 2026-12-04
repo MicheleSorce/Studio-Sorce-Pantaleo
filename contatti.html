@@ -31,10 +31,11 @@
     /* ── Mobile ─────────────────────────────────────── */
     @media(max-width:768px){
       /* Nav */
-      nav > div{height:auto!important;flex-direction:column!important;gap:6px!important;padding:8px 0!important;}
-      nav > div > div:last-child{gap:16px!important;row-gap:4px!important;justify-content:center!important;flex-wrap:wrap!important;}
-      nav .__nav-link{font-size:12.5px!important;}
-      nav img{height:38px!important;}
+      /* Navbar mobile: una sola riga (logo a sx, link a dx) */
+      nav > div{height:54px!important;padding:0 14px!important;}
+      nav > div > div:last-child{gap:11px!important;flex-wrap:nowrap!important;justify-content:flex-end!important;}
+      nav .__nav-link{font-size:11.5px!important;letter-spacing:0!important;white-space:nowrap!important;}
+      nav img{height:34px!important;}
 
       /* Sezioni: padding ridotto */
       section{padding-left:16px!important;padding-right:16px!important;}
@@ -264,7 +265,7 @@
   </style>
 </head>
 <body>
-<nav style="position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid rgba(0,0,0,0.06);padding:0 24px;"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;"><a href="index.html" style="text-decoration:none;flex-shrink:0;display:flex;align-items:center;"><img src="assets/img/e95d2aca2b57.png" alt="Dental Arts Studio" style="height:47px;width:auto;object-fit:contain;display:block;" /></a><div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center;"><a href="index.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Home</a><a href="servizi.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Servizi</a><a href="team.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Team</a><a href="studio.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Lo Studio</a><a href="contatti.html" class="__nav-link" style="color:#2563EB;opacity:1;font-weight:600;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Contatti</a></div></div></nav>
+<nav class="nav-light" style="position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid rgba(0,0,0,0.06);padding:0 24px;"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;"><a href="index.html" style="text-decoration:none;flex-shrink:0;display:flex;align-items:center;"><img src="assets/img/e95d2aca2b57.png" alt="Dental Arts Studio" style="height:47px;width:auto;object-fit:contain;display:block;" /></a><div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center;"><a href="index.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Home</a><a href="servizi.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Servizi</a><a href="team.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Team</a><a href="studio.html" class="__nav-link" style="color:#1A1814;opacity:0.55;font-weight:500;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Lo Studio</a><a href="contatti.html" class="__nav-link" style="color:#2563EB;opacity:1;font-weight:600;text-decoration:none;font-size:13px;letter-spacing:0.2px;font-family:'DM Sans',system-ui,sans-serif;">Contatti</a></div></div></nav>
           
 <style>
   @keyframes hrsPulse {

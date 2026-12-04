@@ -306,6 +306,9 @@
       .tm-card{height:auto;flex-direction:column;} .tm-media{aspect-ratio:4/3;}
       .tm-text{flex:none !important;width:auto !important;opacity:1 !important;padding:24px !important;}
       .tm-media::before{display:none;} .tm-nb{display:none;}
+      /* Cambio foto automatico su mobile (sostituisce l'hover del PC) */
+      .tm-media.has2.__swap .p1{opacity:0;}
+      .tm-media.has2.__swap .p2{opacity:1;}
     }
   </style>
   <div class="tm-head on-dark" data-anim="fade-up">
@@ -819,5 +822,17 @@
   </div>
 </div>
 <script src="assets/site.js" defer></script>
+<script>
+  /* Mobile: cambio automatico foto per le card con due immagini (effetto hover del PC) */
+  (function(){
+    if(!window.matchMedia('(max-width:820px)').matches) return;
+    var medias = document.querySelectorAll('.tm-media.has2');
+    medias.forEach(function(m, i){
+      setTimeout(function(){
+        setInterval(function(){ m.classList.toggle('__swap'); }, 4000);
+      }, i * 1100);
+    });
+  })();
+</script>
 </body>
 </html>

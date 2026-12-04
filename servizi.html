@@ -112,6 +112,14 @@
       #servizi [style*="display:flex;justify-content:center"]{flex-direction:column!important;}
       #servizi [style*="display:flex;justify-content:center"] > div{width:100%!important;}
 
+      /* Strip odontoiatria: card impilate a tutta larghezza su mobile */
+      #servizi [style*="margin-bottom:48px"]{margin-bottom:28px!important;}
+      #__csl_servizi_strip{flex-direction:column!important;height:auto!important;align-items:stretch!important;overflow:visible!important;gap:10px!important;}
+      #__csl_servizi_strip .__csl_servizi_card{width:100%!important;height:150px!important;flex-shrink:1!important;}
+      #__csl_servizi_strip .__csl_servizi_active{display:none!important;}
+      #__csl_servizi_strip .__csl_servizi_inactive{display:flex!important;}
+      #__csl_servizi_strip .__csl_servizi_inactive p{font-size:15px!important;}
+
       /* ── Medicina estetica ───────────────────────── */
       #medicina-estetica [style*="grid-template-columns"]{
         grid-template-columns:1fr!important;
@@ -731,8 +739,8 @@
   .me-item.me-active{background:#2563EB;color:#fff;}
   #__me_medicina_estetica_nav_desktop{display:none !important;}
   @media(max-width:768px){
-    .me-layout{flex-direction:column !important;gap:16px !important;}
-    #__me_medicina_estetica_tabbar{width:auto !important;position:static !important;}
+    .me-layout{flex-direction:column !important;gap:16px !important;align-items:stretch !important;}
+    #__me_medicina_estetica_tabbar{width:100% !important;position:static !important;}
   }
 </style>
     <div class="me-layout">
